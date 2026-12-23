@@ -1,5 +1,17 @@
+  /* Same palette, hairlines and card surface as assets/site.css. Change them together. */
+  :root{color-scheme:dark;
+    --gold:#c9a84c;--gold-light:#f0d080;--text:#d8cfe8;--muted:#9c91b0;
+    --line-soft:rgba(201,168,76,.18);--line:rgba(201,168,76,.32);--line-strong:rgba(240,208,128,.62);
+    --surface:linear-gradient(135deg,rgba(25,9,48,.95) 0%,rgba(13,9,40,.95) 50%,rgba(8,18,43,.95) 100%);
+    --surface-hover:linear-gradient(135deg,rgba(33,13,62,.96) 0%,rgba(18,13,51,.96) 50%,rgba(11,25,57,.96) 100%);
+    --well:rgba(7,2,26,.78);
+    --shadow-card:0 12px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.045);
+    --shadow-lift:0 18px 44px rgba(0,0,0,.5),0 0 36px rgba(123,63,228,.18),inset 0 1px 0 rgba(255,255,255,.07);
+    --ease:cubic-bezier(.22,1,.36,1)}
   *,*::before,*::after{box-sizing:border-box}
-  html,body{margin:0;min-height:100%;background:#07021a;color:#c4a36a}
+  html,body{margin:0;min-height:100%;background:#07021a;color:var(--text)}
+  html{scrollbar-color:rgba(201,168,76,.45) #07021a}
+  body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   body.is-viewer{height:100%;overflow:hidden;background:#000}
   body.is-menu{overflow-x:hidden;overflow-y:auto}
   canvas#c{display:none}
@@ -17,86 +29,107 @@
   #vig{position:fixed;inset:0;pointer-events:none;display:none;z-index:2;
     background:radial-gradient(ellipse at center,rgba(0,0,0,0) 62%,rgba(0,0,0,.35) 100%)}
   body.is-viewer #vig{display:block}
-  #hint,#close,#home,#back{font:12px/1 Georgia,'Times New Roman',serif;letter-spacing:.32em;text-transform:lowercase;color:#b08a55}
-  #hint{position:fixed;left:0;right:0;bottom:28px;text-align:center;pointer-events:none;opacity:.8;transition:opacity .8s;z-index:4;text-shadow:0 1px 8px #000,0 0 12px #000;display:none}
+
+  /* Right padding is short by one letter-space, which CSS adds after the last letter. */
+  #close,#home,#back{height:42px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;
+    background:var(--well);box-shadow:0 8px 22px rgba(0,0,0,.4);color:var(--gold-light);
+    font:600 12px/1 Cinzel,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
+    padding:0 calc(18px - .16em) 0 18px;cursor:pointer;
+    transition:color .3s,border-color .3s,background-color .3s,opacity .6s}
+  #home,#back{position:fixed;top:18px;left:20px;z-index:6;display:none}
+  #back{width:42px;padding:0}
+  #close{position:fixed;top:18px;right:20px;z-index:6;opacity:0;pointer-events:none;display:none}
+  #close.on{opacity:1;pointer-events:auto}
+  body.is-menu #home,body.is-viewer #back,body.is-viewer #close{display:flex}
+  #back svg{display:block;width:20px;height:20px}
+  #home:active,#back:active,#close:active{background:rgba(62,46,30,.95)}
+  @media (hover:hover){
+    #home:hover,#back:hover,#close:hover{color:#fff3d2;border-color:var(--line-strong);background:rgba(48,36,34,.92)}
+  }
+
+  #hint{position:fixed;left:0;right:0;bottom:26px;padding:0 20px;text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .8s;z-index:4;display:none;
+    font:italic 17px/1.35 'IM Fell English',Georgia,serif;letter-spacing:.04em;text-transform:lowercase;color:#e6d3a0;text-shadow:0 1px 8px #000,0 0 14px #000}
   body.is-viewer #hint{display:block}
   #hint.off{opacity:0}
-  #close{position:fixed;top:18px;right:20px;background:none;border:1px solid #5a4424;padding:9px 12px 9px 15px;
-    cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s;z-index:6;display:none}
-  body.is-viewer #close{display:block}
-  #close.on{opacity:.85;pointer-events:auto}
-  #close:hover{color:#ffc27a;border-color:#b08a55}
-  #home,#back{position:fixed;top:18px;left:20px;z-index:6;text-decoration:none;background:rgba(0,0,0,.35);
-    border:1px solid #3d2e18;transition:color .3s,border-color .3s,background .3s;display:none}
-  #home{padding:9px 12px 9px 14px}
-  #back{width:42px;height:42px;padding:0;box-sizing:border-box;display:none;align-items:center;justify-content:center}
-  body.is-menu #home{display:inline-block}
-  body.is-viewer #back{display:flex}
-  #home:hover,#back:hover{color:#ffc27a;border-color:#b08a55;background:rgba(20,10,4,.7)}
-  #home:focus-visible,#back:focus-visible,#close:focus-visible{outline:2px solid #c9a84c;outline-offset:2px}
-  #back svg{display:block;width:20px;height:20px}
-  #load{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-    pointer-events:none;font:12px/1 Georgia,'Times New Roman',serif;letter-spacing:.4em;color:#b08a55;transition:opacity .9s;z-index:4;background:transparent}
+
+  #load{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    pointer-events:none;font:600 12px/1 Cinzel,Georgia,serif;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);transition:opacity .9s;z-index:4;background:transparent}
   body.is-viewer #load{display:flex}
   #load.off{opacity:0}
+  #load span{text-indent:.36em}
   #load img{display:block;max-width:min(420px,70vw);max-height:22vh;width:auto;height:auto;object-fit:contain;
-    filter:drop-shadow(0 0 16px rgba(176,138,85,.35));margin-bottom:8px}
+    filter:drop-shadow(0 2px 12px rgba(201,168,76,.24));margin-bottom:8px}
   #load img[hidden]{display:none}
-  #load i{display:block;width:160px;height:1px;background:#3a2c1a}
-  #load b{display:block;height:1px;width:0;background:#ffb060;box-shadow:0 0 8px #ff8a2a;transition:width .2s}
-  #nowebgl{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-    padding:24px;text-align:center;font:14px/1.6 Georgia,'Times New Roman',serif;letter-spacing:.12em;color:#b08a55;z-index:8}
+  #load i{display:block;width:180px;height:2px;border-radius:2px;background:var(--line-soft);overflow:hidden}
+  #load b{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .2s}
+
+  #nowebgl{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+    padding:24px;text-align:center;font:18px/1.5 'IM Fell English',Georgia,serif;color:var(--text);z-index:8}
   #nowebgl.on{display:flex}
-  #nowebgl a{color:#f0c878;text-decoration:none;letter-spacing:.28em;text-transform:lowercase;border-bottom:1px solid #5a4424;padding-bottom:4px}
-  #nowebgl a:hover{color:#ffc27a;border-color:#b08a55}
+  #nowebgl p{margin:0;max-width:34em;text-wrap:balance}
+  #nowebgl a{display:flex;align-items:center;height:46px;padding:0 calc(22px - .16em) 0 22px;border:1px solid var(--line);border-radius:999px;background:var(--well);
+    color:var(--gold-light);font:600 12px/1 Cinzel,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:color .3s,border-color .3s,background-color .3s}
+  @media (hover:hover){
+    #nowebgl a:hover{color:#fff3d2;border-color:var(--line-strong);background:rgba(48,36,34,.92)}
+  }
   body.is-viewer #nowebgl.on ~ #hint, body.is-viewer #nowebgl.on ~ #close{display:none !important}
   .fontwarm{position:absolute;left:-999px;top:0;visibility:hidden}
 
-  #menu{display:none;position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:72px 32px 48px;box-sizing:border-box}
+  #menu{display:none;position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:66px 32px 44px;box-sizing:border-box}
   body.is-menu #menu{display:block}
-  .menu-title{margin:0;text-align:center;font:700 1.7rem/1 'Cinzel Decorative',Cinzel,serif;
-    letter-spacing:.32em;text-transform:uppercase;color:#f0c878;
-    text-shadow:0 0 24px rgba(201,168,76,.28)}
-  .menu-rule{display:block;width:72px;height:1px;margin:16px auto 8px;background:linear-gradient(to right,transparent,#b08a55,transparent);border:0}
-  .menu-group{margin-top:24px}
-  .menu-label{display:block;margin:0 0 14px;text-align:center;font:600 11px/1 Cinzel,Georgia,serif;
-    letter-spacing:.28em;text-transform:uppercase;color:#8a6c42}
+  .menu-title{width:fit-content;margin:0 auto;font:700 2.125rem/1.1 'Cinzel Decorative',Cinzel,serif;
+    letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;
+    background:linear-gradient(90deg,var(--gold) 0%,var(--gold-light) 50%,var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold-light)}
+  .menu-rule{display:block;width:96px;height:1px;margin:14px auto 8px;background:linear-gradient(to right,transparent,var(--gold),transparent);border:0}
+  .menu-group{margin-top:22px}
+  .menu-label{display:block;margin:0 0 14px;text-align:center;font:600 12px/1 Cinzel,Georgia,serif;
+    letter-spacing:.4em;text-indent:.4em;text-transform:uppercase;color:var(--gold)}
   .menu-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 22px}
   .menu-tile{position:relative;width:180px}
   .menu-tiles a{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin:0;
-    padding:8px 8px 12px;background:rgba(8,4,16,.28);border:1px solid #3d2e18;border-radius:6px;
-    color:#c4a36a;font:12px/1.2 Georgia,'Times New Roman',serif;letter-spacing:.06em;text-decoration:none;
-    transition:color .3s,border-color .3s,box-shadow .3s,background .3s,transform .3s}
-  .menu-tiles img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:transparent;border-radius:3px;pointer-events:none;
-    filter:drop-shadow(0 8px 16px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(176,138,85,.22))}
-  .menu-tiles span{display:block;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .menu-tiles a:hover{color:#ffc27a;border-color:#b08a55;background:rgba(20,10,4,.7);
-    box-shadow:0 0 20px rgba(201,168,76,.28);transform:translateY(-2px)}
-  .menu-tiles a:focus-visible{outline:2px solid #c9a84c;outline-offset:2px}
+    padding:8px 8px 12px;background:var(--surface);border:1px solid var(--line-soft);border-radius:10px;box-shadow:var(--shadow-card);
+    color:var(--gold-light);font:600 12px/1.2 Cinzel,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+    transition:color .3s,border-color .3s,box-shadow .3s,transform .4s var(--ease)}
+  .menu-tiles img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:transparent;pointer-events:none;
+    filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));transition:transform .5s var(--ease)}
+  .menu-tiles span{display:block;width:100%;text-align:center;text-indent:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .menu-tiles a:active{transform:scale(.985)}
+  @media (hover:hover){
+    .menu-tiles a:hover{color:#fff3d2;border-color:var(--line-strong);background:var(--surface-hover);box-shadow:var(--shadow-lift);transform:translateY(-3px)}
+    .menu-tiles a:hover img{transform:scale(1.035)}
+    .menu-tiles a:hover:active{transform:translateY(-1px) scale(.99)}
+  }
+
+  #home:focus-visible,#back:focus-visible,#close:focus-visible,#nowebgl a:focus-visible,.menu-tiles a:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
 
   @media (max-width:720px){
-    #home{top:12px;left:12px;padding:8px 8px 8px 10px;letter-spacing:.16em;font-size:11px}
-    #back{top:12px;left:12px;width:40px;height:40px}
+    #home,#back{top:12px;left:12px}
+    #home,#close{height:40px;padding:0 calc(15px - .14em) 0 15px;letter-spacing:.14em;font-size:11px}
+    #back{width:40px;height:40px}
     #close{top:12px;right:12px}
-    #hint{bottom:22px;padding:0 12px}
+    #hint{bottom:22px}
     #menu{padding:76px 16px 48px}
-    .menu-title{font-size:1.25rem;letter-spacing:.24em}
+    .menu-title{font-size:1.625rem}
     .menu-group{margin-top:28px}
     .menu-tiles{gap:14px 12px}
     .menu-tile{width:148px}
     .menu-tiles a{padding:6px 6px 10px;gap:8px}
-    .menu-tiles span{font-size:11px}
   }
   @media (max-width:360px){
     .menu-tile{width:128px}
   }
 
   .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .skip-link{position:absolute;left:12px;top:0;transform:translateY(-140%);z-index:10000;background:#07021a;color:#f0c878;border:1px solid #c9a84c;border-radius:999px;padding:8px 14px;font:12px/1 Georgia,serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
-  .skip-link:focus{transform:translateY(12px);outline:2px solid #f0c878;outline-offset:3px}
+  .skip-link{position:absolute;left:12px;top:0;transform:translateY(-140%);z-index:10000;background:#07021a;color:var(--gold-light);border:1px solid var(--gold);border-radius:999px;padding:11px 18px;font:600 12px/1 Cinzel,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+  .skip-link:focus{transform:translateY(12px);outline:2px solid var(--gold-light);outline-offset:3px}
   main:focus{outline:none}
   .menu-tile{position:relative;width:180px}
   .fontwarm{font-family:'IM Fell English',Georgia,serif}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition-duration:.01ms !important}
+  }
 
   /* Stop long-press / double-tap from selecting the whole viewer and popping the Copy menu on phones. */
   html,body,#menu,#menu *,canvas,#hint,#close,#home,#back{
