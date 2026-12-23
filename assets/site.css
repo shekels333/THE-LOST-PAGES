@@ -478,6 +478,14 @@
       transition: grid-template-rows 0.5s var(--ease-inout), visibility 0s;
     }
 
+    /* Going from one book to another closes the first card and scrolls to the
+       second straight away. Two things would throw that scroll off: a card above
+       still folding shut when the target is measured, and the browser shifting the
+       scroll to hold content below in place while the new card grows. */
+    .project-card:not(.open):has(~ .project-card.open) .project-body { transition: none; }
+    .project-card.open ~ .project-card,
+    #collections:has(.project-card.open) ~ * { overflow-anchor: none; }
+
     /* No padding or border here: they would keep a closed card from reaching 0. */
     .project-body-inner {
       min-height: 0;
