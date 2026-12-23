@@ -1434,7 +1434,8 @@
 
     .lightbox-figure video {
       max-width: 100%;
-      max-height: calc(100vh - 9rem);
+      max-height: calc(100vh - var(--free));
+      margin-block: auto;
       object-fit: contain;
       border-radius: var(--radius-inner);
       border: 1px solid var(--line);
@@ -1449,9 +1450,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      /* Caption and link under the picture take 4.7rem of the 9rem its max-height
-         leaves free, so this top and bottom padding is the most that still fits. */
-      padding: clamp(1rem, 3.5vh, 2.1rem) clamp(1rem, 4vw, 3rem);
+      --side: clamp(1rem, 4vw, 3rem);
+      /* Window height the picture leaves free. Its caption and link take 4.7rem of
+         that, so this top and bottom padding is the most that still fits. */
+      --free: 9rem;
+      padding: clamp(1rem, 3.5vh, 2.1rem) var(--side);
       background: rgba(3,1,10,0.97);
       opacity: 0;
       visibility: hidden;
@@ -1468,8 +1471,20 @@
       flex-direction: column;
       align-items: center;
       gap: 0.75rem;
+      /* A page has no size until it has downloaded. Holding its place meanwhile
+         keeps the arrows and caption still from one page to the next. Most pages
+         are 1000px square, plus a 1px border. */
+      --page-h: min(100vw - 2 * var(--side), 100vh - var(--free), 1002px);
+      min-width: min(100%, var(--page-h));
+      min-height: calc(var(--page-h) + 4.675rem);
       transform: scale(0.97);
       transition: transform 0.32s var(--ease);
+    }
+
+    /* Hunters is the one book with upright (4:5) pages. */
+    .lightbox-figure:has(img[alt*="Hunters"]) {
+      --page-h: min((100vw - 2 * var(--side)) * 1.25, 100vh - var(--free), 1002px);
+      min-width: min(100%, var(--page-h) * 0.8);
     }
 
     .lightbox.open .lightbox-figure { transform: scale(1); }
@@ -1478,7 +1493,8 @@
       position: relative;
       z-index: 1;
       max-width: 100%;
-      max-height: calc(100vh - 9rem);
+      max-height: calc(100vh - var(--free));
+      margin-block: auto;
       object-fit: contain;
       border-radius: var(--radius-inner);
       border: 1px solid var(--line);
@@ -1552,10 +1568,9 @@
 
     /* On narrow screens the arrows sit over the image instead of beside it */
     @media (max-width: 900px) {
-      .lightbox { padding-top: 1rem; padding-bottom: 1rem; }
+      .lightbox { --free: 8rem; padding-top: 1rem; padding-bottom: 1rem; }
       .lightbox-prev { left: 0.4rem; }
       .lightbox-next { right: 0.4rem; }
-      .lightbox-figure img { max-height: calc(100vh - 8rem); }
     }
 
     .shooting-star {
